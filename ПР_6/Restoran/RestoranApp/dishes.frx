@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.CreatorVersion="2026.2.0.0" ReferencedAssemblies="System.dll&#13;&#10;System.Drawing.dll&#13;&#10;System.Data.dll&#13;&#10;System.Xml.dll">
+  <ScriptText>using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Data;
+using FastReport;
+using FastReport.Data;
+using FastReport.Dialog;
+using FastReport.Barcode;
+using FastReport.Table;
+using FastReport.Utils;
+
+namespace FastReport
+{
+  public class ReportScript
+  {
+  }
+}
+</ScriptText>
+  <Dictionary>
+    <BusinessObjectDataSource Name="Dishes" ReferenceName="Dishes" DataType="System.Int32" Enabled="true">
+      <Column Name="Id" DataType="System.Int32"/>
+      <Column Name="Name" DataType="System.String"/>
+      <Column Name="Description" DataType="System.String"/>
+      <Column Name="Price" DataType="System.String"/>
+    </BusinessObjectDataSource>
+    <Parameter Name="CategoryName" DataType="System.String" AsString=""/>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="37.8"/>
+    <PageHeaderBand Name="PageHeader1" Top="41.8" Width="718.2" Height="47.25">
+      <TextObject Name="TextTitle" Left="18.9" Top="9.45" Width="680.4" Height="24" Text="Отчёт по меню ресторана — категория: [CategoryName]" HorzAlign="Center" Font="Arial, 12pt, style=Bold"/>
+      <ChildBand Name="Child1" Top="93.05" Width="718.2" Height="28.35">
+        <TableObject Name="Table1" Left="18.9" Top="5" Width="680.4" Height="23.35">
+          <TableColumn Name="Column1" Width="60"/>
+          <TableColumn Name="Column2" Width="210"/>
+          <TableColumn Name="Column3" Width="300.4"/>
+          <TableColumn Name="Column4" Width="110"/>
+          <TableRow Name="Row1" Height="23.35">
+            <TableCell Name="Cell1" Border.Lines="All" Text="ID" HorzAlign="Center" VertAlign="Center" Font="Arial, 10pt, style=Bold"/>
+            <TableCell Name="Cell2" Border.Lines="All" Text="Название блюда" HorzAlign="Center" VertAlign="Center" Font="Arial, 10pt, style=Bold"/>
+            <TableCell Name="Cell3" Border.Lines="All" Text="Описание" HorzAlign="Center" VertAlign="Center" Font="Arial, 10pt, style=Bold"/>
+            <TableCell Name="Cell4" Border.Lines="All" Text="Цена (руб.)" HorzAlign="Center" VertAlign="Center" Font="Arial, 10pt, style=Bold"/>
+          </TableRow>
+        </TableObject>
+      </ChildBand>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="125.4" Width="718.2" Height="24" DataSource="Dishes">
+      <TableObject Name="Table2" Left="18.9" Width="680.4" Height="24" Border.Lines="All">
+        <TableColumn Name="Column5" Width="60"/>
+        <TableColumn Name="Column6" Width="210"/>
+        <TableColumn Name="Column7" Width="300.4"/>
+        <TableColumn Name="Column8" Width="110"/>
+        <TableRow Name="Row2" Height="24">
+          <TableCell Name="Cell5" Border.Lines="Right" Text="[Dishes.Id]" HorzAlign="Center" VertAlign="Center" Font="Arial, 10pt"/>
+          <TableCell Name="Cell6" Border.Lines="Right" Text="[Dishes.Name]" HorzAlign="Left" VertAlign="Center" Font="Arial, 10pt"/>
+          <TableCell Name="Cell7" Border.Lines="Right" Text="[Dishes.Description]" HorzAlign="Left" VertAlign="Center" Font="Arial, 10pt"/>
+          <TableCell Name="Cell8" Text="[Dishes.Price]" HorzAlign="Center" VertAlign="Center" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="153.4" Width="718.2" Height="45">
+      <TextObject Name="TextDate" Left="18.9" Top="12" Width="200" Height="18.9" Text="Дата: [Date]" HorzAlign="Left" Font="Arial, 10pt, style=Bold"/>
+      <TextObject Name="TextPage" Left="462.9" Top="12" Width="236.4" Height="18.9" Text="Страница [Page#] / [TotalPages#]" HorzAlign="Right" Font="Arial, 10pt, style=Bold"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>
